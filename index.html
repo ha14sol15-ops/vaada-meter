@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>वादामीटर</title>
+<meta property="og:title" content="वादामीटर">
+<meta property="og:description" content="बिज़नेस लोन के वादे के बाद से बीता समय">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+margin:0; color:#1b2a4a;
+background:linear-gradient(160deg,#fdf8ee 0%,#eef4fb 100%);
+font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans Devanagari", sans-serif;
+display:flex; align-items:center; justify-content:center; padding:18px;
+}
+.box{
+width:100%; max-width:440px; background:#ffffff;
+border:1px solid #e3e6ee; border-radius:20px;
+padding:26px 16px 26px;
+box-shadow:0 10px 30px rgba(27,42,74,.08);
+}
+.head{text-align:center; margin-bottom:22px}
+.head h1{margin:0; font-size:22px; color:#1f3a6e}
+.head p{margin:6px 0 0; font-size:15px; color:#6b7791}
+.row{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; text-align:center}
+.row b{
+display:block; line-height:1; font-weight:700;
+font-variant-numeric:tabular-nums;
+}
+.row span{font-size:14px; color:#6b7791}
+.big b{font-size:56px; color:#1f3a6e; font-family:Georgia,"Times New Roman",serif}
+.small{margin-top:24px; padding-top:22px; border-top:1px solid #e9ecf3}
+.small b{font-size:34px; color:#b7791f; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.row div span{display:block; margin-top:8px}
+</style>
+</head>
+<body>
+<div class="box">
+<div class="head">
+<h1>बिज़नेस लोन का वादा</h1>
+<p>17 अक्टूबर 2025 से अब तक</p>
+</div>
+<div class="row big">
+<div><b id="y">0</b><span>साल</span></div>
+<div><b id="mo">0</b><span>महीने</span></div>
+<div><b id="d">0</b><span>दिन</span></div>
+</div>
+<div class="row small">
+<div><b id="h">00</b><span>घंटे</span></div>
+<div><b id="mi">00</b><span>मिनट</span></div>
+<div><b id="s">00</b><span>सेकंड</span></div>
+</div>
+</div>
+<script>
+var START = new Date("2025-10-17T00:00:00+05:30");
+var IST = 5.5 * 3600 * 1000;
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function set(id, v){ document.getElementById(id).textContent = v; }
+function tick(){
+var a = new Date(START.getTime() + IST), b = new Date(Date.now() + IST);
+var y = b.getUTCFullYear() - a.getUTCFullYear();
+var m = b.getUTCMonth() - a.getUTCMonth();
+var d = b.getUTCDate() - a.getUTCDate();
+if (d < 0){
+m -= 1;
+d += new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), 0)).getUTCDate();
+}
+if (m < 0){ y -= 1; m += 12; }
+set("y", y); set("mo", m); set("d", d);
+set("h", pad(b.getUTCHours())); set("mi", pad(b.getUTCMinutes())); set("s", pad(b.getUTCSeconds()));
+}
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
